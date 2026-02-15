@@ -286,6 +286,24 @@
     display: none;
   }
 
+  .gallery-toggle {
+    padding: 10px 18px;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .gallery-toggle:hover { border-color: #22c55e; }
+  .gallery-toggle.active {
+    background: #052e16;
+    border-color: #22c55e;
+    color: #6ee7b7;
+  }
+
   @media (max-width: 700px) {
     .compare-grid { grid-template-columns: 1fr; }
     .viewer-container { height: 350px; }
@@ -418,6 +436,7 @@
         <button class="btn btn-primary" onclick="showHbonds()">🔗 Show H-Bonds</button>
         <button class="btn btn-accent" onclick="colorHydrophobic()">🟡 Hydrophobic Contacts</button>
         <button class="btn btn-success" onclick="showPocketResidues()">🧩 Pocket Residues</button>
+        <button class="btn btn-secondary" onclick="showSurface2()">🧊 Show Surface</button>
         <button class="btn btn-secondary" onclick="resetView2()">🔄 Reset</button>
       </div>
 
@@ -440,126 +459,31 @@
     </div>
   </div>
 
-  <!-- STEP 4 -->
+  <!-- STEP 4: PDB GALLERY -->
   <div class="step">
     <div class="step-header">
       <div class="step-num">4</div>
-      <h2>Good Drug vs. Bad Drug — Spot the Difference</h2>
-    </div>
-    <div class="step-body">
-      <p>
-        Now for the fun part! Below are <strong>two different molecules</strong> that scientists tested in the
-        <strong>same protein pocket</strong>. One binds tightly (a good drug candidate) and one binds poorly.
-        Can you see why?
-      </p>
-      <p>
-        We're using the <strong>SARS-CoV-2 main protease</strong> — the enzyme that the COVID antiviral
-        <strong>Paxlovid</strong> (nirmatrelvir) targets. On the left is nirmatrelvir (the real drug), and on the right
-        is a smaller fragment that doesn't fill the pocket as well.
-      </p>
-
-      <div class="compare-grid">
-        <div>
-          <div class="compare-label" style="background:#052e16;color:#6ee7b7;">✅ Nirmatrelvir (Paxlovid) — Strong binder</div>
-          <div class="viewer-container" id="viewer3a">
-            <div class="loading">Loading...</div>
-          </div>
-        </div>
-        <div>
-          <div class="compare-label" style="background:#431407;color:#fbbf24;">⚠️ Smaller fragment — Weak binder</div>
-          <div class="viewer-container" id="viewer3b">
-            <div class="loading">Loading...</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button class="btn btn-success" onclick="surfaceCompare()">🧊 Show Surfaces (both)</button>
-        <button class="btn btn-primary" onclick="resetCompare()">🔄 Reset Both</button>
-      </div>
-
-      <div class="info-box orange">
-        <strong>🎯 What to notice:</strong> The strong binder (left) fills more of the pocket and makes more contacts.
-        The weak binder (right) leaves gaps — water molecules rush in and push it out.
-        In drug design, we say the strong binder has better <span class="key-concept">shape complementarity</span>.
-      </div>
-
-      <div class="quiz" id="quiz2">
-        <h3>🧠 Design Challenge</h3>
-        <p style="color:#93c5fd;margin-bottom:12px;">You're a drug designer and your molecule binds too weakly. Which strategy might help?</p>
-        <button class="quiz-option" onclick="checkQuiz(this,'wrong','q2')">A) Make the molecule smaller so it's easier to swallow</button>
-        <button class="quiz-option" onclick="checkQuiz(this,'correct','q2')">B) Add a chemical group that fills an empty space in the binding pocket</button>
-        <button class="quiz-option" onclick="checkQuiz(this,'wrong','q2')">C) Change the molecule's color to match the protein</button>
-        <button class="quiz-option" onclick="checkQuiz(this,'correct','q2')">D) Add atoms that can form hydrogen bonds with the protein</button>
-        <div class="quiz-feedback" id="q2-feedback"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 5 -->
-  <div class="step">
-    <div class="step-header">
-      <div class="step-num">5</div>
-      <h2>Be the Drug Designer — Interactive Exploration</h2>
-    </div>
-    <div class="step-body">
-      <p>
-        Real drug designers look at these 3D views every day. Below, explore the Paxlovid binding site
-        and use the tools to investigate on your own. Try to answer: <strong>What makes this pocket special?
-        Why does nirmatrelvir fit so well?</strong>
-      </p>
-
-      <div class="viewer-container" id="viewer4">
-        <div class="loading">Loading...</div>
-      </div>
-
-      <div class="controls">
-        <button class="btn btn-primary" onclick="v4_cartoon()">🎨 Ribbon</button>
-        <button class="btn btn-secondary" onclick="v4_surface()">🧊 Surface</button>
-        <button class="btn btn-accent" onclick="v4_zoomDrug()">💊 Zoom Drug</button>
-        <button class="btn btn-success" onclick="v4_contacts()">🔗 Contacts</button>
-        <button class="btn btn-warning" onclick="v4_hydrophobic()">🟡 Hydrophobic</button>
-        <button class="btn btn-secondary" onclick="v4_slabToggle()">✂️ Clip View</button>
-        <button class="btn btn-secondary" onclick="v4_spin()">🌀 Spin</button>
-        <button class="btn btn-secondary" onclick="v4_reset()">🔄 Reset</button>
-      </div>
-
-      <div class="info-box">
-        <strong>🚀 Career connection:</strong> This is very close to what computational drug designers do daily!
-        They visualize structures, identify interactions, propose modifications, and test them with
-        computer simulations — often screening millions of molecules before stepping into a chemistry lab.
-        People in this field come from backgrounds in <em>biology, chemistry, computer science, physics, and math</em>.
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 6: PDB GALLERY -->
-  <div class="step">
-    <div class="step-header">
-      <div class="step-num">6</div>
       <h2>Gallery — Different Drugs in the Same Pocket</h2>
     </div>
     <div class="step-body">
       <p>
-        Scientists test many different molecules against the same protein target. Below are five real crystal structures
+        Scientists test many different molecules against the same protein target. Below are six real crystal structures
         of the <strong>SARS-CoV-2 main protease</strong>, each with a <strong>different drug candidate</strong> bound.
-        Flip through them and notice how each molecule fills the pocket differently.
+        Toggle them on and off to compare how each molecule fills the pocket differently.
       </p>
 
-      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0;">
-        <button class="btn btn-secondary" onclick="galleryPrev()">← Prev</button>
-        <span id="galleryLabel" style="font-weight:700;font-size:1.05em;color:#c7d2fe;min-width:120px;text-align:center;">1 / 6 — 7GZ0</span>
-        <button class="btn btn-secondary" onclick="galleryNext()">Next →</button>
+      <div class="controls" id="galleryToggles">
+        <div class="loading">Loading structures...</div>
       </div>
 
       <div class="viewer-container" id="galleryViewer">
-        <div class="loading">Loading structure...</div>
+        <div class="loading">Loading structures...</div>
       </div>
 
       <div class="controls">
         <button class="btn btn-primary" onclick="galleryCartoon()">🎨 Ribbon</button>
         <button class="btn btn-secondary" onclick="gallerySurface()">🧊 Surface</button>
-        <button class="btn btn-accent" onclick="galleryZoomLigand()">💊 Zoom to Drug</button>
+        <button class="btn btn-accent" onclick="galleryZoomLigand()">💊 Zoom to Drugs</button>
         <button class="btn btn-secondary" onclick="galleryReset()">🔄 Reset</button>
       </div>
     </div>
@@ -568,7 +492,7 @@
   <!-- WHO WORKS IN DRUG DISCOVERY -->
   <div class="step">
     <div class="step-header">
-      <div class="step-num">7</div>
+      <div class="step-num">5</div>
       <h2>The Work of Drug Discovery</h2>
     </div>
     <div class="step-body">
@@ -5428,6 +5352,14 @@ function initV2() {
   });
 }
 
+function showSurface2() {
+  if (!v2) return;
+  v2.removeAllSurfaces();
+  v2.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.5}});
+  styleLigand(v2, 0x22d3ee);
+  v2.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.75, color: '#22c55e'}, NOT_LIG);
+  v2.render();
+}
 function resetView2() {
   if (!v2) return;
   v2.removeAllSurfaces();
@@ -5629,62 +5561,107 @@ function v4_reset() {
 
 // ============ PDB GALLERY ============
 var galleryPDBs = ['7GZ0', '7GZ1', '7GZ2', '7GZ3', '7GZ4', '7GZ5'];
-var galleryIdx = 0;
 var galleryV = null;
+var galleryVisible = {};  // pdbId -> true/false
+var galleryModels = {};   // pdbId -> model index
+var galleryLoaded = 0;
+
+var ligColors = [0x22d3ee, 0xff6b6b, 0xfbbf24, 0xa78bfa, 0xf472b6, 0x34d399];
 
 function galleryLoad() {
-  var pdbId = galleryPDBs[galleryIdx];
   var el = document.getElementById('galleryViewer');
-  el.innerHTML = '<div class="loading">Loading ' + pdbId + '...</div>';
-  document.getElementById('galleryLabel').textContent =
-    (galleryIdx + 1) + ' / ' + galleryPDBs.length + ' \u2014 ' + pdbId;
+  el.innerHTML = '';
+  galleryV = $3Dmol.createViewer(el, {backgroundColor: '#0a0e1a'});
+  galleryLoaded = 0;
 
-  fetchPDB(pdbId).then(function(result) {
-    el.innerHTML = '';
-    galleryV = $3Dmol.createViewer(el, {backgroundColor: '#0a0e1a'});
-    galleryV.addModel(result.data, result.fmt);
-    galleryV.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.85}});
-    styleLigand(galleryV, 0x22d3ee);
-    galleryV.zoomTo();
-    galleryV.render();
-  }).catch(function(err) {
-    showError('galleryViewer', '\u26a0\ufe0f Could not load ' + pdbId + '.<br><small>' + err.message + '</small>');
+  // Build toggle buttons
+  var togglesEl = document.getElementById('galleryToggles');
+  togglesEl.innerHTML = '';
+  galleryPDBs.forEach(function(pdbId, i) {
+    galleryVisible[pdbId] = (i === 0);
+    var btn = document.createElement('button');
+    btn.className = 'gallery-toggle' + (i === 0 ? ' active' : '');
+    btn.id = 'galleryBtn' + i;
+    btn.textContent = pdbId;
+    btn.onclick = function() { galleryToggle(i); };
+    togglesEl.appendChild(btn);
+  });
+
+  // Load all structures
+  galleryPDBs.forEach(function(pdbId, i) {
+    fetchPDB(pdbId).then(function(result) {
+      var model = galleryV.addModel(result.data, result.fmt);
+      galleryModels[pdbId] = galleryV.getNumFrames ? i : i;
+      galleryLoaded++;
+      if (galleryLoaded === galleryPDBs.length) {
+        galleryRestyle();
+      }
+    }).catch(function(err) {
+      console.error('Could not load ' + pdbId + ': ' + err.message);
+      galleryLoaded++;
+      if (galleryLoaded === galleryPDBs.length) {
+        galleryRestyle();
+      }
+    });
   });
 }
 
-function galleryNext() {
-  galleryIdx = (galleryIdx + 1) % galleryPDBs.length;
-  galleryLoad();
+function galleryToggle(i) {
+  var pdbId = galleryPDBs[i];
+  galleryVisible[pdbId] = !galleryVisible[pdbId];
+  var btn = document.getElementById('galleryBtn' + i);
+  btn.classList.toggle('active');
+  galleryRestyle();
 }
-function galleryPrev() {
-  galleryIdx = (galleryIdx - 1 + galleryPDBs.length) % galleryPDBs.length;
-  galleryLoad();
+
+function galleryRestyle() {
+  if (!galleryV) return;
+  galleryV.removeAllSurfaces();
+  galleryPDBs.forEach(function(pdbId, i) {
+    var sel = {model: i};
+    if (galleryVisible[pdbId]) {
+      galleryV.setStyle($.extend({}, sel, {hetflag: false}), {cartoon: {color: '#22c55e', opacity: 0.85}});
+      var ligSel = $.extend({}, sel, LIG_SEL);
+      galleryV.setStyle(ligSel, {stick: {radius: 0.22, colorscheme: 'default'}});
+      galleryV.addStyle(ligSel, {sphere: {radius: 0.45, opacity: 0.3, color: ligColors[i]}});
+    } else {
+      galleryV.setStyle(sel, {});
+    }
+  });
+  galleryV.render();
 }
+
 function galleryCartoon() {
   if (!galleryV) return;
   galleryV.removeAllSurfaces();
-  galleryV.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.85}});
-  styleLigand(galleryV, 0x22d3ee);
-  galleryV.render();
+  galleryRestyle();
 }
 function gallerySurface() {
   if (!galleryV) return;
   galleryV.removeAllSurfaces();
-  galleryV.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.5}});
-  styleLigand(galleryV, 0x22d3ee);
-  galleryV.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.75, color: '#22c55e'}, NOT_LIG);
+  galleryPDBs.forEach(function(pdbId, i) {
+    if (!galleryVisible[pdbId]) return;
+    galleryV.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.75, color: '#22c55e'},
+      {model: i, hetflag: false});
+  });
   galleryV.render();
 }
 function galleryZoomLigand() {
   if (!galleryV) return;
+  // Zoom to all visible ligands
+  var visibleLig = {};
+  galleryPDBs.forEach(function(pdbId, i) {
+    if (galleryVisible[pdbId]) {
+      visibleLig.model = i;
+    }
+  });
   galleryV.zoomTo(LIG_SEL, 100);
   galleryV.render();
 }
 function galleryReset() {
   if (!galleryV) return;
   galleryV.removeAllSurfaces();
-  galleryV.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.85}});
-  styleLigand(galleryV, 0x22d3ee);
+  galleryRestyle();
   galleryV.zoomTo();
   galleryV.render();
 }
@@ -5720,8 +5697,6 @@ $(document).ready(function() {
   initMatchGame();
   initV1();
   setTimeout(initV2, 500);
-  setTimeout(initV3, 1000);
-  setTimeout(initV4, 1500);
   setTimeout(galleryLoad, 2000);
 });
 </script>
