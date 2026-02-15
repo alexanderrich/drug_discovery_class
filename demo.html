@@ -440,12 +440,6 @@
         <button class="btn btn-secondary" onclick="resetView2()">🔄 Reset</button>
       </div>
 
-      <div class="info-box green">
-        <strong>💡 Key insight:</strong> Drug designers (like your guest speaker!) use computers to calculate
-        how well a molecule fits into a protein pocket. They can test <em>millions</em> of virtual molecules
-        per day — much faster than making each one in a lab. This is called
-        <span class="key-concept">computational drug design</span>.
-      </div>
 
       <div class="quiz" id="quiz1">
         <h3>🧠 Quick Check</h3>
@@ -459,15 +453,65 @@
     </div>
   </div>
 
-  <!-- STEP 4: PDB GALLERY -->
+  <!-- WHO WORKS IN DRUG DISCOVERY -->
   <div class="step">
     <div class="step-header">
       <div class="step-num">4</div>
-      <h2>Gallery — Different Drugs in the Same Pocket</h2>
+      <h2>The Work of Drug Discovery</h2>
+    </div>
+    <div class="step-body">
+      <p><strong>Who works in drug discovery?</strong></p>
+
+      <div style="display:grid;gap:16px;margin:16px 0;">
+        <div style="background:#0c2d1b;border:1px solid #22c55e;border-radius:12px;padding:20px;">
+          <div style="font-size:1.3em;margin-bottom:8px;">🧫 <strong style="color:#6ee7b7;">Biologists</strong></div>
+          <ul style="color:#cbd5e1;margin:0 0 0 20px;line-height:1.7;">
+            <li>Identify protein pathways that contribute to a disease and that could be the target of a drug.</li>
+            <li>Develop experimental assays that allow scientists to test drugs in the lab (cell cultures, animal models, etc.).</li>
+          </ul>
+        </div>
+
+        <div style="background:#1a1a2e;border:1px solid #818cf8;border-radius:12px;padding:20px;">
+          <div style="font-size:1.3em;margin-bottom:8px;">🧪 <strong style="color:#c7d2fe;">Chemists</strong></div>
+          <ul style="color:#cbd5e1;margin:0 0 0 20px;line-height:1.7;">
+            <li>Design molecules that may work as a drug.</li>
+            <li>Figure out how to synthesize the molecules in the lab.</li>
+          </ul>
+        </div>
+
+        <div style="background:#1c1207;border:1px solid #f59e0b;border-radius:12px;padding:20px;">
+          <div style="font-size:1.3em;margin-bottom:8px;">💻 <strong style="color:#fcd34d;">Computational Scientists</strong></div>
+          <ul style="color:#cbd5e1;margin:0 0 0 20px;line-height:1.7;">
+            <li>Use computer models (such as machine learning and AI) to predict how a molecule will interact with a protein, or how a protein will fold.</li>
+            <li>Use computer models to automatically generate new candidate drug molecules.</li>
+            <li>Predict many other important molecular properties a drug needs:
+              <ul style="margin:4px 0 4px 20px;">
+                <li>Solubility in water</li>
+                <li>Ability to be absorbed through the intestinal lining</li>
+                <li>Not metabolized by the liver and excreted too quickly</li>
+                <li>Not toxic</li>
+                <li>And more...</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p>
+        Many other people are involved as well, particularly in later stages as a drug candidate is brought to clinical trials.
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 5: PDB GALLERY -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <h2>Testing Different Potential Drugs in the Same Pocket</h2>
     </div>
     <div class="step-body">
       <p>
-        Scientists test many different molecules against the same protein target. Below are six real crystal structures
+        To develop a new drug, scientists test many different molecules against the same protein target. Below are six real crystal structures
         of the <strong>SARS-CoV-2 main protease</strong>, each with a <strong>different drug candidate</strong> bound.
         Toggle them on and off to compare how each molecule fills the pocket differently.
       </p>
@@ -489,61 +533,30 @@
     </div>
   </div>
 
-  <!-- WHO WORKS IN DRUG DISCOVERY -->
-  <div class="step">
-    <div class="step-header">
-      <div class="step-num">5</div>
-      <h2>The Work of Drug Discovery</h2>
-    </div>
-    <div class="step-body">
-      <p><strong>Who works in drug discovery?</strong></p>
-
-      <p>
-        <strong>Biologists:</strong>
-      </p>
-      <ul style="color:#cbd5e1;margin:0 0 12px 20px;line-height:1.7;">
-        <li>Identify protein pathways that contribute to a disease and that could be the target of a drug.</li>
-        <li>Develop experimental assays that allow scientists to test drugs in the lab (cell cultures, animal models, etc.).</li>
-      </ul>
-
-      <p>
-        <strong>Chemists:</strong>
-      </p>
-      <ul style="color:#cbd5e1;margin:0 0 12px 20px;line-height:1.7;">
-        <li>Design molecules that may work as a drug.</li>
-        <li>Figure out how to synthesize the molecules in the lab.</li>
-      </ul>
-
-      <p>
-        <strong>Computational scientists:</strong>
-      </p>
-      <ul style="color:#cbd5e1;margin:0 0 12px 20px;line-height:1.7;">
-        <li>Use computer models to predict how a molecule will interact with a protein, or how a protein will fold.</li>
-        <li>Use computer models to automatically generate new candidate drug molecules.</li>
-        <li>Use computer models to predict many other important molecular properties that a drug needs to have beyond just binding to a protein:
-          <ul style="margin:4px 0 4px 20px;">
-            <li>Solubility in water</li>
-            <li>Ability to be absorbed through the intestinal lining</li>
-            <li>Not metabolized by the liver and excreted from the body too quickly</li>
-            <li>Not toxic</li>
-            <li>And more...</li>
-          </ul>
-        </li>
-      </ul>
-
-      <p>
-        Many other people are involved as well, particularly in later stages as a drug candidate is brought to clinical trials.
-      </p>
-    </div>
-  </div>
-
   <!-- VIDEO -->
   <div class="step">
     <div class="step-header">
-      <div class="step-num">▶</div>
-      <h2>Watch: Drug Discovery in Action</h2>
+      <div class="step-num">6</div>
+      <h2>Advances in ML and AI for Drug Discovery</h2>
     </div>
     <div class="step-body">
+      <p>
+        Computational models, particularly ML and AI, are rapidly changing the way drug discovery is done.
+      </p>
+      <p>
+        <span class="key-concept">AlphaFold</span>, created by Google DeepMind, is the most famous example of AI/ML for drug discovery. I can predict the 3D structure
+        of a protein rather than having to run expensive X-ray crystallography experiments to determine it.
+      </p>
+      <p>
+        AI/ML for drug discovery is moving incredibly quickly. In 2018, the first version of AlphaFold was released.
+        Just 6 years later, in 2024, the creators won the Nobel Prize in Chemistry for their work.
+      </p>
+      <p>
+        The first versions of AlphaFold only folded proteins, but <span class="key-concept">AlphaFold 3</span> (released in 2024) can 
+        predict how a drug molecule will bind to the protein as well. Google DeepMind and other AI
+        companies are in a race to make these tools faster and more accurate, and biotech
+        companies are rapidly incorporating them into their drug discovery pipelines.
+      </p>
       <a href="https://www.youtube.com/watch?v=gg7WjuFs8F4" target="_blank" style="display:block;position:relative;border-radius:12px;overflow:hidden;border:2px solid #1e293b;">
         <img src="https://img.youtube.com/vi/gg7WjuFs8F4/maxresdefault.jpg" alt="Video thumbnail" style="width:100%;display:block;">
         <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);">
@@ -5352,16 +5365,32 @@ function initV2() {
   });
 }
 
+var v2overlay = null; // tracks active overlay: 'surface', 'hydrophobic', or null
+
+function v2clearOverlay() {
+  v2.removeAllSurfaces();
+  v2.removeAllShapes();
+  v2.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.7}});
+  styleLigand(v2, 0x22d3ee);
+  v2.zoomTo(LIG_SEL, 300);
+  v2.render();
+  v2overlay = null;
+}
+
 function showSurface2() {
   if (!v2) return;
+  if (v2overlay === 'surface') { v2clearOverlay(); return; }
   v2.removeAllSurfaces();
+  v2.removeAllShapes();
   v2.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.5}});
   styleLigand(v2, 0x22d3ee);
   v2.addSurface($3Dmol.SurfaceType.VDW, {opacity: 0.75, color: '#22c55e'}, NOT_LIG);
   v2.render();
+  v2overlay = 'surface';
 }
 function resetView2() {
   if (!v2) return;
+  v2overlay = null;
   v2.removeAllSurfaces();
   v2.removeAllLabels();
   v2.removeAllShapes();
@@ -5373,6 +5402,8 @@ function resetView2() {
 
 function showHbonds() {
   if (!v2) return;
+  v2overlay = null;
+  v2.removeAllSurfaces();
   v2.removeAllShapes();
   v2.setStyle(LIG_SEL, {
     stick: {radius: 0.25, colorscheme: 'default'},
@@ -5405,26 +5436,32 @@ function showHbonds() {
 
 function colorHydrophobic() {
   if (!v2) return;
+  if (v2overlay === 'hydrophobic') { v2clearOverlay(); return; }
   v2.removeAllShapes();
+  v2.removeAllSurfaces();
   v2.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.3}});
-  // Color ligand atoms by element
-  var elemColors = {C: '#eab308', N: '#3b82f6', O: '#ef4444', F: '#22d3ee', S: '#f59e0b'};
-  Object.keys(elemColors).forEach(function(el) {
-    var c = elemColors[el];
-    var sel = {hetflag: true, not: {resn: ['HOH','DMS']}, elem: el};
-    v2.setStyle(sel, {stick: {radius: 0.25, color: c}, sphere: {radius: 0.4, opacity: 0.35, color: c}});
-  });
-  // Nearby hydrophobic residues
-  v2.setStyle({
-    within: {distance: 4.5, sel: LIG_SEL}, hetflag: false,
-    resn: ['ALA','VAL','LEU','ILE','MET','PHE','TRP','PRO']
-  }, {stick: {radius: 0.15, color: '#a3e635'}, cartoon: {color: '#22c55e', opacity: 0.3}});
+  styleLigand(v2, 0x22d3ee);
+
+  // Pocket atoms colored by hydrophobicity at atom level
+  var pocketSel = {within: {distance: 6, sel: LIG_SEL}, hetflag: false};
+  v2.addSurface($3Dmol.SurfaceType.VDW, {
+    opacity: 0.75,
+    colorfunc: function(atom) {
+      if (atom.elem === 'C' || atom.elem === 'S') return 0x9ca3af; // hydrophobic — gray
+      if (atom.elem === 'N' || atom.elem === 'O') return 0xef4444; // polar — red
+      return 0x9ca3af; // other
+    }
+  }, pocketSel);
+
   v2.zoomTo(LIG_SEL, 300);
   v2.render();
+  v2overlay = 'hydrophobic';
 }
 
 function showPocketResidues() {
   if (!v2) return;
+  v2overlay = null;
+  v2.removeAllSurfaces();
   v2.removeAllShapes();
   v2.setStyle({}, {cartoon: {color: '#22c55e', opacity: 0.5}});
   styleLigand(v2, 0x22d3ee);
